@@ -1,0 +1,73 @@
+<!--LOG:START-->
+<div align="center">
+
+# 🧪 My Gen AI Learning Log
+Built from my code, updated on every push
+
+</div>
+
+| 📅 Days logged | 📄 Files | 🕒 Latest entry |
+| :-: | :-: | :-: |
+| **24** | **35** | **14 Dec 2026** |
+
+## 🗓️ Learning calendar
+
+<div align="center">
+
+![Learning calendar](assets/calendar.svg)
+
+</div>
+
+## 📊 Where the work goes
+
+```mermaid
+pie showData
+    "Github" : 1
+    "Python" : 15
+    "SQL" : 19
+```
+
+## 📝 Daily log
+
+| Day | Date | What I worked on |
+| :-: | :-- | :-- |
+| 24 | 14 Dec, Mon | **Python:** [inheritence part 2.ipynb](Python/14.12.2026/inheritence%20part%202.ipynb) |
+| 23 | 11 Dec, Fri | **Python:** [inheritance.ipynb](Python/11.12.2026/inheritance.ipynb) |
+| 22 | 09 Dec, Wed | **Python:** [oops day 2.ipynb](Python/09.12.2026/oops%20day%202.ipynb) |
+| 21 | 08 Dec, Tue | **Python:** [oops.ipynb](Python/08.12.2026/oops.ipynb) |
+| 20 | 07 Dec, Mon | **Python:** [Functions.ipynb](Python/07.12.2026/Functions.ipynb) |
+| 19 | 03 Dec, Thu | **Python:** [set and dictionary.ipynb](Python/03.12.2026/set%20and%20dictionary.ipynb) |
+| 18 | 02 Dec, Wed | **Python:** [list.py](Python/02.12.2026/list.py), [tuple.py](Python/02.12.2026/tuple.py) |
+
+<details>
+<summary><b>Earlier days</b></summary>
+
+| Day | Date | What I worked on |
+| :-: | :-- | :-- |
+| 17 | 01 Dec, Tue | **Python:** [string.py](Python/01.12.2026/string.py) |
+| 16 | 27 Nov, Fri | **Python:** [control_statements.py](Python/27.11.2026/control_statements.py) |
+| 15 | 26 Nov, Thu | **Python:** [day3.py](Python/26.11.2026/day3.py) |
+| 14 | 25 Nov, Wed | **Python:** [Data types.py](Python/25.11.2026/Data%20types.py) |
+| 13 | 23 Nov, Mon | **Python:** [Python_introduction.py](Python/23.11.2026/Python_introduction.py) |
+| 12 | 20 Nov, Fri | **SQL:** [Commands_revision.sql](SQL/20.11.2026/Commands_revision.sql) |
+| 11 | 19 Nov, Thu | **SQL:** [CTE_query.sql](SQL/19.11.2026/CTE_query.sql) |
+| 10 | 18 Nov, Wed | **SQL:** [Windows_function+Subquery.sql](SQL/18.11.2026/Windows_function%2BSubquery.sql) |
+| 9 | 17 Nov, Tue | **SQL:** [Windows_function.sql](SQL/17.11.2026/Windows_function.sql) |
+| 8 | 16 Nov, Mon | **SQL:** [Subquery.sql](SQL/16.11.2026/Subquery.sql) |
+| 7 | 13 Nov, Fri | **SQL:** [Activity_query.sql](SQL/13.11.2026/Activity_query.sql) |
+| 6 | 12 Nov, Thu | **SQL:** [activity_query.sql](SQL/12.11.2026/activity_query.sql) |
+| 5 | 11 Nov, Wed | **SQL:** [Activity_query.sql](SQL/11.11.2026/Activity_query.sql) |
+| 4 | 10 Nov, Tue | **SQL:** [10.11.2026_class_query.sql](SQL/10.11.2026/10.11.2026_class_query.sql), [SQL ASSIGNMENT_3.pdf](SQL/10.11.2026/SQL%20ASSIGNMENT_3.pdf), [assignment_query.sql](SQL/10.11.2026/assignment_query.sql) |
+| 3 | 06 Nov, Fri | **SQL:** [Assigment_query.sql](SQL/06.11.2026/Assigment_query.sql), [SQL ASSIGNMENT_2.pdf](SQL/06.11.2026/SQL%20ASSIGNMENT_2.pdf) |
+| 2 | 05 Nov, Thu | **SQL:** [SQl_query_05_11_2026.sql](SQL/05.11.2026/SQl_query_05_11_2026.sql) |
+| 1 | 04 Nov, Wed | **SQL:** [Assignment_queries.sql](SQL/04.11.2026/Assignment_queries.sql), [SQL ASSIGNMENT.pdf](SQL/04.11.2026/SQL%20ASSIGNMENT.pdf), [Sql_query_04_11_2026.sql](SQL/04.11.2026/Sql_query_04_11_2026.sql) |
+
+</details>
+
+## 🏗️ Projects and assignments
+
+- [git_and_github_assignment.pdf](Github/git_and_github_assignment.pdf) (Github, 1 file)
+- [collections_assignment](Python/collections_assignment) (Python, 2 files)
+- [SQL Mini Project](SQL/SQL%20Mini%20Project) (SQL, 2 files)
+<!--LOG:END-->
+
