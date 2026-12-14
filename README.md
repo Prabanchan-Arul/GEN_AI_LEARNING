@@ -1,30 +1,43 @@
 <!--LOG:START-->
 <div align="center">
 
-# 🧪 My Gen AI Learning Log
-Built from my code, updated on every push
+![Learning dashboard](assets/dashboard.svg)
 
 </div>
 
-| 📅 Days logged | 📄 Files | 🕒 Latest entry |
-| :-: | :-: | :-: |
-| **24** | **35** | **14 Dec 2026** |
+## 🗂️ Repository structure
 
-## 🗓️ Learning calendar
-
-<div align="center">
-
-![Learning calendar](assets/calendar.svg)
-
-</div>
-
-## 📊 Where the work goes
-
-```mermaid
-pie showData
-    "Github" : 1
-    "Python" : 15
-    "SQL" : 19
+```text
+GEN_AI_LEARNING/
+├── 📁 Github/  (1 file)
+├── 📁 Python/  (15 files)
+│   ├── 📁 23.11.2026/  (1 file)
+│   ├── 📁 25.11.2026/  (1 file)
+│   ├── 📁 26.11.2026/  (1 file)
+│   ├── 📁 27.11.2026/  (1 file)
+│   ├── 📁 01.12.2026/  (1 file)
+│   ├── 📁 02.12.2026/  (2 files)
+│   ├── 📁 03.12.2026/  (1 file)
+│   ├── 📁 07.12.2026/  (1 file)
+│   ├── 📁 08.12.2026/  (1 file)
+│   ├── 📁 09.12.2026/  (1 file)
+│   ├── 📁 11.12.2026/  (1 file)
+│   ├── 📁 14.12.2026/  (1 file)
+│   └── 📁 collections_assignment/  (2 files)
+└── 📁 SQL/  (19 files)
+    ├── 📁 04.11.2026/  (3 files)
+    ├── 📁 05.11.2026/  (1 file)
+    ├── 📁 06.11.2026/  (2 files)
+    ├── 📁 10.11.2026/  (3 files)
+    ├── 📁 11.11.2026/  (1 file)
+    ├── 📁 12.11.2026/  (1 file)
+    ├── 📁 13.11.2026/  (1 file)
+    ├── 📁 16.11.2026/  (1 file)
+    ├── 📁 17.11.2026/  (1 file)
+    ├── 📁 18.11.2026/  (1 file)
+    ├── 📁 19.11.2026/  (1 file)
+    ├── 📁 20.11.2026/  (1 file)
+    └── 📁 SQL Mini Project/  (2 files)
 ```
 
 ## 📝 Daily log
@@ -66,8 +79,7 @@ pie showData
 
 ## 🏗️ Projects and assignments
 
-- [git_and_github_assignment.pdf](Github/git_and_github_assignment.pdf) (Github, 1 file)
-- [collections_assignment](Python/collections_assignment) (Python, 2 files)
-- [SQL Mini Project](SQL/SQL%20Mini%20Project) (SQL, 2 files)
+- [collections_assignment](Python/collections_assignment) in Python (2 files)
+- [SQL Mini Project](SQL/SQL%20Mini%20Project) in SQL (2 files)
 <!--LOG:END-->
 
