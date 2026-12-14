@@ -7,105 +7,156 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: tracker-${{ github.ref }}
+
 jobs:
   track:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref_name }}
 
       - name: Build dashboard
+        env:
+          REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
-          import os, re
+          import os, re, subprocess
           from datetime import datetime, timedelta
           from urllib.parse import quote
+          from html import escape
 
-          COLORS = {"SQL": "#38BDF8", "Python": "#FACC15"}
-          days, extra, totals = {}, [], {}
+          repo = os.environ.get("REPO", "owner/GEN_AI_LEARNING").split("/")[-1]
+          COL = {"Github": "#A78BFA", "Python": "#FACC15", "SQL": "#38BDF8"}
+          color = lambda s: COL.get(s, "#34D399")
 
-          for subject in sorted(os.listdir(".")):
-              if subject.startswith(".") or subject == "assets" or not os.path.isdir(subject):
-                  continue
-              for name in sorted(os.listdir(subject)):
-                  path = f"{subject}/{name}"
-                  files = [os.path.join(r, f) for r, _, fs in os.walk(path) for f in fs] if os.path.isdir(path) else [path]
-                  totals[subject] = totals.get(subject, 0) + len(files)
-                  try:
-                      date = datetime.strptime(name, "%d.%m.%Y").date()
-                  except ValueError:
-                      extra.append((subject, name, path, len(files)))
+          def files_in(p):
+              return sorted(os.path.join(r, f) for r, _, fs in os.walk(p) for f in fs)
+
+          subjects = [s for s in sorted(os.listdir(".")) if os.path.isdir(s) and not s.startswith(".") and s != "assets"]
+          days, extra, totals, tree = {}, [], {}, {}
+          for s in subjects:
+              totals[s] = len(files_in(s))
+              tree[s] = []
+              for name in os.listdir(s):
+                  p = f"{s}/{name}"
+                  if not os.path.isdir(p):
                       continue
-                  days.setdefault(date, {})[subject] = sorted(files)
+                  n = len(files_in(p))
+                  try:
+                      d = datetime.strptime(name, "%d.%m.%Y").date()
+                      days.setdefault(d, {})[s] = files_in(p)
+                      tree[s].append(((0, d.toordinal()), name, n))
+                  except ValueError:
+                      extra.append((s, name, p, n))
+                      tree[s].append(((1, 0), name, n))
 
           dates = sorted(days)
+          streak = 0
+          for i, d in enumerate(dates[::-1]):
+              if i and any((d + timedelta(k)).weekday() < 5 for k in range(1, (dates[::-1][i-1] - d).days)):
+                  break
+              streak += 1
+          try:
+              commits = subprocess.check_output(["git", "rev-list", "--count", "HEAD"], text=True).strip()
+          except Exception:
+              commits = "-"
 
-          # calendar image: one row per week, Monday to Sunday
-          os.makedirs("assets", exist_ok=True)
-          if dates:
-              first = dates[0] - timedelta(dates[0].weekday())
-              weeks = (dates[-1] - first).days // 7 + 1
-              h = 70 + weeks * 46
-              svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="420" height="{h}" font-family="sans-serif" font-size="12">',
-                     f'<rect width="420" height="{h}" rx="12" fill="#0F172A"/>']
-              for i, d in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]):
-                  svg.append(f'<text x="{38 + i*57}" y="24" fill="#94A3B8" text-anchor="middle">{d}</text>')
-              for n in range(weeks * 7):
-                  d = first + timedelta(n)
-                  x, y = 12 + (n % 7) * 57, 36 + (n // 7) * 46
+          # ---------- dashboard image ----------
+          def text(x, y, t, size=13, fill="#E2E8F0", extra_attr=""):
+              return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra_attr}>{escape(str(t))}</text>'
+          def box(x, y, w, h, fill="#111C33", cls="", delay=0, r=12):
+              a = f' class="{cls}" style="animation-delay:{delay:.2f}s"' if cls else ""
+              return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"{a}/>'
+          mid = 'text-anchor="middle"'
+          bold = 'font-weight="700"'
+
+          last = dates[-1] if dates else datetime.now().date()
+          start_week = last - timedelta(last.weekday() + 7 * 9)
+          rows = max(len(subjects), 1)
+          top = 232
+          H = top + max(rows * 46 + 70, 250) + 24
+          svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 {H}" width="840" height="{H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
+            '<style>.pop{animation:pop .6s ease-out backwards}.grow{animation:grow 1.2s ease-out backwards;transform-box:fill-box;transform-origin:left}'
+            '@keyframes pop{from{opacity:0}}@keyframes grow{from{transform:scaleX(0)}}'
+            '@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>',
+            '<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>',
+            box(0, 0, 840, H, "#0B1220", r=18), box(20, 20, 800, 80, "url(#g)"),
+            text(44, 58, "Gen AI Learning Dashboard", 26, "#0B1220", bold),
+            text(44, 82, f"Prabanchan Arul  |  latest entry {last:%d %b %Y}", 13, "#0B1220")]
+          cards = [("Days logged", len(dates)), ("Files", sum(totals.values())), ("Commits", commits), ("Day streak", streak)]
+          for i, (label, value) in enumerate(cards):
+              x = 20 + i * 203
+              svg += [box(x, 116, 191, 96, cls="pop", delay=i*.15), text(x+95, 164, value, 36, "#7DD3FC", f"{mid} {bold}"), text(x+95, 192, label, 13, "#94A3B8", mid)]
+          ph = H - top - 20
+          svg += [box(20, top, 390, ph), text(40, top+32, "Files by subject", 16, extra_attr=bold)]
+          biggest = max(totals.values(), default=1) or 1
+          for i, s in enumerate(subjects):
+              y = top + 62 + i * 46
+              svg += [text(40, y, s), text(390, y, totals[s], extra_attr='text-anchor="end"'),
+                      box(40, y+10, 350, 9, "#1E293B", r=4), box(40, y+10, max(350*totals[s]/biggest, 6), 9, color(s), "grow", i*.2, 4)]
+          svg += [box(430, top, 390, ph), text(450, top+32, "Last 10 weeks", 16, extra_attr=bold)]
+          for r, name in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]):
+              svg.append(text(450, top+66+r*24, name, 11, "#94A3B8"))
+          for w in range(10):
+              for r in range(7):
+                  d = start_week + timedelta(w*7 + r)
                   subs = list(days.get(d, {}))
-                  fill = "#1E293B" if not subs else "#A78BFA" if len(subs) > 1 else COLORS.get(subs[0], "#34D399")
-                  svg.append(f'<rect x="{x}" y="{y}" width="52" height="40" rx="7" fill="{fill}"/>')
-                  svg.append(f'<text x="{x+26}" y="{y+24}" text-anchor="middle" fill="{"#0F172A" if subs else "#64748B"}">{d:%d %b}</text>')
-              for i, (label, c) in enumerate([("SQL", "#38BDF8"), ("Python", "#FACC15"), ("Both", "#A78BFA"), ("Other", "#34D399")]):
-                  svg.append(f'<circle cx="{30 + i*90}" cy="{h-18}" r="6" fill="{c}"/><text x="{42 + i*90}" y="{h-14}" fill="#E2E8F0">{label}</text>')
-              open("assets/calendar.svg", "w").write("".join(svg) + "</svg>")
+                  fill = "#1E293B" if not subs else "#F472B6" if len(subs) > 1 else color(subs[0])
+                  svg.append(box(486+w*31, top+52+r*24, 26, 19, fill, "pop", w*.08, 5))
+          for i, (label, c) in enumerate([(s, color(s)) for s in subjects if any(s in v for v in days.values())] + [("Mixed", "#F472B6")]):
+              svg += [box(450+i*85, H-42, 10, 10, c, r=3), text(466+i*85, H-33, label, 11, "#94A3B8")]
+          os.makedirs("assets", exist_ok=True)
+          open("assets/dashboard.svg", "w", encoding="utf-8").write("".join(svg) + "</svg>")
 
-          def link(p, text=None):
-              return f"[{text or os.path.basename(p)}]({quote(p)})"
+          # ---------- README ----------
+          def link(p, t=None):
+              return f"[{t or os.path.basename(p)}]({quote(p)})"
+          def count(n):
+              return f"({n} file{'s' if n != 1 else ''})"
 
-          out = ['<div align="center">', "", "# 🧪 My Gen AI Learning Log",
-                 "Built from my code, updated on every push", "", "</div>", ""]
-          if dates:
-              out += ["| 📅 Days logged | 📄 Files | 🕒 Latest entry |", "| :-: | :-: | :-: |",
-                      f"| **{len(dates)}** | **{sum(totals.values())}** | **{dates[-1]:%d %b %Y}** |", "",
-                      "## 🗓️ Learning calendar", "", '<div align="center">', "",
-                      "![Learning calendar](assets/calendar.svg)", "", "</div>", "",
-                      "## 📊 Where the work goes", "", "```mermaid", "pie showData"]
-              out += [f'    "{s}" : {c}' for s, c in totals.items() if c] + ["```", "", "## 📝 Daily log", ""]
+          out = ['<div align="center">', "", "![Learning dashboard](assets/dashboard.svg)", "", "</div>", "",
+                 "## 🗂️ Repository structure", "", "```text", f"{repo}/"]
+          for i, s in enumerate(subjects):
+              end_s = i == len(subjects) - 1
+              out.append(f"{'└──' if end_s else '├──'} 📁 {s}/  {count(totals[s])}")
+              kids = sorted(tree[s])
+              for j, (_, name, n) in enumerate(kids):
+                  out.append(f"{'    ' if end_s else '│   '}{'└──' if j == len(kids)-1 else '├──'} 📁 {name}/  {count(n)}")
+          out += ["```", "", "## 📝 Daily log", ""]
 
-              def rows(chosen):
-                  t = ["| Day | Date | What I worked on |", "| :-: | :-- | :-- |"]
-                  for d in chosen:
-                      parts = []
-                      for s, files in days[d].items():
-                          notes = [f for f in files if os.path.basename(f).lower() == "notes.md"]
-                          if notes:
-                              first_line = open(notes[0], encoding="utf-8").readline().strip("# \n").replace("|", "/")
-                              shown = link(notes[0], first_line or "Notes")
-                          else:
-                              shown = ", ".join(link(f) for f in files[:3])
-                              if len(files) > 3:
-                                  shown += f" +{len(files) - 3} more"
-                          parts.append(f"**{s}:** {shown}")
-                      t.append(f"| {dates.index(d) + 1} | {d:%d %b, %a} | {'<br>'.join(parts)} |")
-                  return t
-
-              newest = dates[::-1]
-              out += rows(newest[:7])
-              if newest[7:]:
-                  out += ["", "<details>", "<summary><b>Earlier days</b></summary>", ""] + rows(newest[7:]) + ["", "</details>"]
+          def table(chosen):
+              t = ["| Day | Date | What I worked on |", "| :-: | :-- | :-- |"]
+              for d in chosen:
+                  parts = []
+                  for s, fs in days[d].items():
+                      notes = [f for f in fs if os.path.basename(f).lower() == "notes.md"]
+                      if notes:
+                          line = open(notes[0], encoding="utf-8").readline().strip("# \n").replace("|", "/")
+                          shown = link(notes[0], line or "Notes")
+                      else:
+                          shown = ", ".join(link(f) for f in fs[:3]) + (f" +{len(fs)-3} more" if len(fs) > 3 else "")
+                      parts.append(f"**{s}:** {shown}")
+                  t.append(f"| {dates.index(d)+1} | {d:%d %b, %a} | {'<br>'.join(parts)} |")
+              return t
+          newest = dates[::-1]
+          out += table(newest[:7])
+          if newest[7:]:
+              out += ["", "<details>", "<summary><b>Earlier days</b></summary>", ""] + table(newest[7:]) + ["", "</details>"]
           if extra:
-              out += ["", "## 🏗️ Projects and assignments", ""]
-              out += [f"- {link(p, name)} ({s}, {n} file{'s' if n != 1 else ''})" for s, name, p, n in extra]
+              out += ["", "## 🏗️ Projects and assignments", ""] + [f"- {link(p, n_)} in {s} {count(n)}" for s, n_, p, n in sorted(extra)]
 
           start, end = "<!--LOG:START-->", "<!--LOG:END-->"
           block = "\n".join([start] + out + [end])
-          text = open("README.md", encoding="utf-8").read() if os.path.exists("README.md") else ""
-          if start in text and end in text:
-              text = re.sub(f"{start}.*?{end}", lambda m: block, text, flags=re.S)
+          old = open("README.md", encoding="utf-8").read() if os.path.exists("README.md") else ""
+          if start in old and end in old:
+              old = re.sub(f"{start}.*?{end}", lambda m: block, old, flags=re.S)
           else:
-              text = block + "\n\n" + text
-          open("README.md", "w", encoding="utf-8").write(text)
+              old = block + "\n\n" + old
+          open("README.md", "w", encoding="utf-8").write(old)
           PY
 
       - name: Commit if changed
@@ -113,4 +164,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A README.md assets
-          git diff --cached --quiet || (git commit -m "Update learning log" && git push)
+          git diff --cached --quiet || (git commit -m "Update dashboard" && git push)
