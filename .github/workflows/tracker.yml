@@ -1,0 +1,77 @@
+name: Daily tracker
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build TRACKER.md
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from datetime import datetime, timedelta
+          from urllib.parse import quote
+
+          subjects, days = [], {}
+          for subject in sorted(os.listdir(".")):
+              if subject.startswith(".") or not os.path.isdir(subject):
+                  continue
+              for folder in os.listdir(subject):
+                  if not re.fullmatch(r"\d{2}\.\d{2}\.\d{4}", folder):
+                      continue
+                  try:
+                      date = datetime.strptime(folder, "%d.%m.%Y").date()
+                  except ValueError:
+                      continue
+                  path = f"{subject}/{folder}"
+                  count = sum(len(files) for _, _, files in os.walk(path))
+                  label = f"[{count} file{'s' if count != 1 else ''}]({quote(path)})"
+                  days.setdefault(date, {})[subject] = label
+                  if subject not in subjects:
+                      subjects.append(subject)
+          subjects.sort()
+
+          dates = sorted(days, reverse=True)
+
+          # streak: consecutive entries, weekends don't break it
+          streak = 0
+          for i, d in enumerate(dates):
+              if i:
+                  gap = [d + timedelta(n) for n in range(1, (dates[i - 1] - d).days)]
+                  if any(g.weekday() < 5 for g in gap):
+                      break
+              streak += 1
+
+          out = ["# 📅 Daily Learning Tracker", ""]
+          if dates:
+              out += [f"**Days logged:** {len(dates)} · **Current streak:** {streak} · "
+                      f"**Last entry:** {dates[0]:%d %b %Y}", ""]
+              month = None
+              for d in dates:
+                  if (d.year, d.month) != month:
+                      month = (d.year, d.month)
+                      out += ["", f"## {d:%B %Y}", "",
+                              "| Date | Day | " + " | ".join(subjects) + " |",
+                              "| :-- | :-- |" + " :-- |" * len(subjects)]
+                  cells = [days[d].get(s, "-") for s in subjects]
+                  out.append(f"| {d:%d %b} | {d:%a} | " + " | ".join(cells) + " |")
+          else:
+              out.append("No dated folders yet.")
+
+          open("TRACKER.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add TRACKER.md
+          git diff --cached --quiet || (git commit -m "Update tracker" && git push)
