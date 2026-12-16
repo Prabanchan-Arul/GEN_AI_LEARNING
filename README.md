@@ -10,7 +10,7 @@
 ```text
 GEN_AI_LEARNING/
 ├── 📁 Github/  (1 file)
-├── 📁 Python/  (16 files)
+├── 📁 Python/  (19 files)
 │   ├── 📁 23.11.2026/  (1 file)
 │   ├── 📁 25.11.2026/  (1 file)
 │   ├── 📁 26.11.2026/  (1 file)
@@ -24,6 +24,7 @@ GEN_AI_LEARNING/
 │   ├── 📁 11.12.2026/  (1 file)
 │   ├── 📁 14.12.2026/  (1 file)
 │   ├── 📁 15.12.2026/  (1 file)
+│   ├── 📁 16.12.2026/  (3 files)
 │   └── 📁 collections_assignment/  (2 files)
 └── 📁 SQL/  (19 files)
     ├── 📁 04.11.2026/  (3 files)
@@ -45,19 +46,20 @@ GEN_AI_LEARNING/
 
 | Day | Date | What I worked on |
 | :-: | :-- | :-- |
+| 26 | 16 Dec, Wed | **Python:** [abstraction.ipynb](Python/16.12.2026/abstraction.ipynb), [encapsulation.ipynb](Python/16.12.2026/encapsulation.ipynb), [operator overloading.ipynb](Python/16.12.2026/operator%20overloading.ipynb) |
 | 25 | 15 Dec, Tue | **Python:** [polymorphism (1).ipynb](Python/15.12.2026/polymorphism%20%281%29.ipynb) |
 | 24 | 14 Dec, Mon | **Python:** [inheritence part 2.ipynb](Python/14.12.2026/inheritence%20part%202.ipynb) |
 | 23 | 11 Dec, Fri | **Python:** [inheritance.ipynb](Python/11.12.2026/inheritance.ipynb) |
 | 22 | 09 Dec, Wed | **Python:** [oops day 2.ipynb](Python/09.12.2026/oops%20day%202.ipynb) |
 | 21 | 08 Dec, Tue | **Python:** [oops.ipynb](Python/08.12.2026/oops.ipynb) |
 | 20 | 07 Dec, Mon | **Python:** [Functions.ipynb](Python/07.12.2026/Functions.ipynb) |
-| 19 | 03 Dec, Thu | **Python:** [set and dictionary.ipynb](Python/03.12.2026/set%20and%20dictionary.ipynb) |
 
 <details>
 <summary><b>Earlier days</b></summary>
 
 | Day | Date | What I worked on |
 | :-: | :-- | :-- |
+| 19 | 03 Dec, Thu | **Python:** [set and dictionary.ipynb](Python/03.12.2026/set%20and%20dictionary.ipynb) |
 | 18 | 02 Dec, Wed | **Python:** [list.py](Python/02.12.2026/list.py), [tuple.py](Python/02.12.2026/tuple.py) |
 | 17 | 01 Dec, Tue | **Python:** [string.py](Python/01.12.2026/string.py) |
 | 16 | 27 Nov, Fri | **Python:** [control_statements.py](Python/27.11.2026/control_statements.py) |
