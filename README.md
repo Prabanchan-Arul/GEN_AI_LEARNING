@@ -10,7 +10,7 @@
 ```text
 GEN_AI_LEARNING/
 ├── 📁 Github/  (1 file)
-├── 📁 Python/  (23 files)
+├── 📁 Python/  (31 files)
 │   ├── 📁 23.11.2026/  (1 file)
 │   ├── 📁 25.11.2026/  (1 file)
 │   ├── 📁 26.11.2026/  (1 file)
@@ -27,7 +27,8 @@ GEN_AI_LEARNING/
 │   ├── 📁 16.12.2026/  (3 files)
 │   ├── 📁 17.12.2026/  (1 file)
 │   ├── 📁 18.12.2026/  (3 files)
-│   └── 📁 collections_assignment/  (2 files)
+│   ├── 📁 collections_assignment/  (2 files)
+│   └── 📁 oops and dsa project/  (8 files)
 └── 📁 SQL/  (19 files)
     ├── 📁 04.11.2026/  (3 files)
     ├── 📁 05.11.2026/  (1 file)
@@ -88,6 +89,7 @@ GEN_AI_LEARNING/
 ## 🏗️ Projects and assignments
 
 - [collections_assignment](Python/collections_assignment) in Python (2 files)
+- [oops and dsa project](Python/oops%20and%20dsa%20project) in Python (8 files)
 - [SQL Mini Project](SQL/SQL%20Mini%20Project) in SQL (2 files)
 <!--LOG:END-->
 
