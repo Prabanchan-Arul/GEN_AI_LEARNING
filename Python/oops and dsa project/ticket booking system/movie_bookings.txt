@@ -1,0 +1,12 @@
+MOVIE TICKET BOOKING DETAILS
+----------------------------
+Booking ID: BK101
+Customer: Prabhu
+Movie: Leo
+Seat: A1
+----------------------------
+Booking ID: BK102
+Customer: Arun
+Movie: Vikram
+Seat: B2
+----------------------------
