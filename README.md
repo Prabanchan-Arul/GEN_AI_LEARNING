@@ -10,7 +10,7 @@
 ```text
 GEN_AI_LEARNING/
 ├── 📁 Github/  (1 file)
-├── 📁 Python/  (33 files)
+├── 📁 Python/  (38 files)
 │   ├── 📁 23.11.2026/  (1 file)
 │   ├── 📁 25.11.2026/  (1 file)
 │   ├── 📁 26.11.2026/  (1 file)
@@ -28,6 +28,7 @@ GEN_AI_LEARNING/
 │   ├── 📁 17.12.2026/  (1 file)
 │   ├── 📁 18.12.2026/  (3 files)
 │   ├── 📁 21.12.2026/  (2 files)
+│   ├── 📁 23.12.2026/  (5 files)
 │   ├── 📁 collections_assignment/  (2 files)
 │   └── 📁 oops and dsa project/  (8 files)
 └── 📁 SQL/  (19 files)
@@ -50,19 +51,20 @@ GEN_AI_LEARNING/
 
 | Day | Date | What I worked on |
 | :-: | :-- | :-- |
+| 30 | 23 Dec, Wed | **Python:** [.gitignore](Python/23.12.2026/python_SQL_Integration/.gitignore), [Queries.py](Python/23.12.2026/python_SQL_Integration/Queries.py), [Sql_connector.py](Python/23.12.2026/python_SQL_Integration/Sql_connector.py) +2 more |
 | 29 | 21 Dec, Mon | **Python:** [file handling.py](Python/21.12.2026/file%20handling.py), [file_handling_2.py](Python/21.12.2026/file_handling_2.py) |
 | 28 | 18 Dec, Fri | **Python:** [Regex.ipynb](Python/18.12.2026/Regex.ipynb), [lambda.ipynb](Python/18.12.2026/lambda.ipynb), [scope of variable.ipynb](Python/18.12.2026/scope%20of%20variable.ipynb) |
 | 27 | 17 Dec, Thu | **Python:** [oops revision.ipynb](Python/17.12.2026/oops%20revision.ipynb) |
 | 26 | 16 Dec, Wed | **Python:** [abstraction.ipynb](Python/16.12.2026/abstraction.ipynb), [encapsulation.ipynb](Python/16.12.2026/encapsulation.ipynb), [operator overloading.ipynb](Python/16.12.2026/operator%20overloading.ipynb) |
 | 25 | 15 Dec, Tue | **Python:** [polymorphism (1).ipynb](Python/15.12.2026/polymorphism%20%281%29.ipynb) |
 | 24 | 14 Dec, Mon | **Python:** [inheritence part 2.ipynb](Python/14.12.2026/inheritence%20part%202.ipynb) |
-| 23 | 11 Dec, Fri | **Python:** [inheritance.ipynb](Python/11.12.2026/inheritance.ipynb) |
 
 <details>
 <summary><b>Earlier days</b></summary>
 
 | Day | Date | What I worked on |
 | :-: | :-- | :-- |
+| 23 | 11 Dec, Fri | **Python:** [inheritance.ipynb](Python/11.12.2026/inheritance.ipynb) |
 | 22 | 09 Dec, Wed | **Python:** [oops day 2.ipynb](Python/09.12.2026/oops%20day%202.ipynb) |
 | 21 | 08 Dec, Tue | **Python:** [oops.ipynb](Python/08.12.2026/oops.ipynb) |
 | 20 | 07 Dec, Mon | **Python:** [Functions.ipynb](Python/07.12.2026/Functions.ipynb) |
