@@ -1,0 +1,32 @@
+[
+    {
+        "Name": "praba",
+        "stud_id": 1002,
+        "course": "gen AI"
+    },
+    {
+        "Name": "Sakthi",
+        "stud_id": 1003,
+        "course": "Cloud"
+    },
+    {
+        "Name": "Kesavan",
+        "stud_id": 1010,
+        "course": "Developer course"
+    },
+    {
+        "Name": "Lux",
+        "stud_id": 1005,
+        "course": "Data science"
+    },
+    {
+        "Name": "Madhavan",
+        "stud_id": 1006,
+        "course": "Machine learning"
+    },
+    {
+        "Name": "Arun",
+        "stud_id": 1007,
+        "course": "Cybersecurity"
+    }
+]
