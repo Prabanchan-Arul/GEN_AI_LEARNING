@@ -10,7 +10,7 @@
 ```text
 GEN_AI_LEARNING/
 ├── 📁 Github/  (1 file)
-├── 📁 Python/  (38 files)
+├── 📁 Python/  (37 files)
 │   ├── 📁 23.11.2026/  (1 file)
 │   ├── 📁 25.11.2026/  (1 file)
 │   ├── 📁 26.11.2026/  (1 file)
@@ -28,7 +28,7 @@ GEN_AI_LEARNING/
 │   ├── 📁 17.12.2026/  (1 file)
 │   ├── 📁 18.12.2026/  (3 files)
 │   ├── 📁 21.12.2026/  (2 files)
-│   ├── 📁 23.12.2026/  (5 files)
+│   ├── 📁 23.12.2026/  (4 files)
 │   ├── 📁 collections_assignment/  (2 files)
 │   └── 📁 oops and dsa project/  (8 files)
 └── 📁 SQL/  (19 files)
@@ -51,7 +51,7 @@ GEN_AI_LEARNING/
 
 | Day | Date | What I worked on |
 | :-: | :-- | :-- |
-| 30 | 23 Dec, Wed | **Python:** [.gitignore](Python/23.12.2026/python_SQL_Integration/.gitignore), [Queries.py](Python/23.12.2026/python_SQL_Integration/Queries.py), [Sql_connector.py](Python/23.12.2026/python_SQL_Integration/Sql_connector.py) +2 more |
+| 30 | 23 Dec, Wed | **Python:** [.gitignore](Python/23.12.2026/python_SQL_Integration/.gitignore), [Queries.py](Python/23.12.2026/python_SQL_Integration/Queries.py), [Sql_connector.py](Python/23.12.2026/python_SQL_Integration/Sql_connector.py) +1 more |
 | 29 | 21 Dec, Mon | **Python:** [file handling.py](Python/21.12.2026/file%20handling.py), [file_handling_2.py](Python/21.12.2026/file_handling_2.py) |
 | 28 | 18 Dec, Fri | **Python:** [Regex.ipynb](Python/18.12.2026/Regex.ipynb), [lambda.ipynb](Python/18.12.2026/lambda.ipynb), [scope of variable.ipynb](Python/18.12.2026/scope%20of%20variable.ipynb) |
 | 27 | 17 Dec, Thu | **Python:** [oops revision.ipynb](Python/17.12.2026/oops%20revision.ipynb) |
